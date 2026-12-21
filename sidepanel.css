@@ -53,21 +53,22 @@ a {
 
 .brand {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 11px;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.25;
 }
 
 .brand-logo {
   color: #A6E22E;
   font-weight: 700;
   letter-spacing: 0.08em;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .brand-sub {
   color: var(--muted);
-  font-weight: 700;
+  font-weight: 600;
+  font-size: 10px;
 }
 
 .topbar-actions {

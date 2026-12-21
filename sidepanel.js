@@ -1,6 +1,16 @@
 import { extractSymbolFromUrl, parseHsxHtml } from './lib/hsx_parser.js';
 import { fetchSecurity, getCachedSecurity } from './lib/hsx_client.js';
-import { calculateStarBondEaps, formatMoney, formatSignedMoney, hasUpcomingReleaseCredits, isValidHistoricalTagMovie, MAX_TAG_SIZE } from './lib/eap_engine.js';
+import {
+  calculateStarBondEaps,
+  clampMoneyInput,
+  formatGroupedMoney,
+  formatMoney,
+  formatSignedMoney,
+  hasUpcomingReleaseCredits,
+  isValidHistoricalTagMovie,
+  MAX_TAG_SIZE,
+  parseCappedGrossCents
+} from './lib/eap_engine.js';
 
 const statusCard = document.getElementById('status-card');
 const bondHeader = document.getElementById('bond-header');
@@ -79,27 +89,6 @@ function clearResults() {
   editingSymbol = null;
 }
 
-function clampMoneyInput(raw) {
-  let cleaned = String(raw || '').replace(/[^0-9.]/g, '');
-  const dotIdx = cleaned.indexOf('.');
-  if (dotIdx !== -1) {
-    cleaned = cleaned.slice(0, dotIdx + 1) + cleaned.slice(dotIdx + 1).replace(/\./g, '');
-    const [whole, frac] = cleaned.split('.');
-    cleaned = `${whole.slice(0, 3)}.${frac.slice(0, 2)}`;
-  } else {
-    cleaned = cleaned.slice(0, 3);
-  }
-  const num = Number.parseFloat(cleaned);
-  if (Number.isFinite(num) && num > 250) return '250.00';
-  return cleaned;
-}
-
-function parseCappedGrossCents(raw, minCents = 0) {
-  const num = Number.parseFloat(String(raw || '').trim());
-  if (!Number.isFinite(num) || num < 0) return null;
-  return Math.min(25000, Math.max(minCents, Math.round(num * 100)));
-}
-
 function recalculateWithOverrides() {
   if (!currentBond) return;
   const rows = calculateStarBondEaps(currentBond, currentMovies, undefined, grossOverrides);
@@ -151,13 +140,6 @@ function renderBondHeader(bond, rows) {
 
   bondHeader.append(titleRow, meta);
   bondHeader.classList.remove('hidden');
-}
-
-function formatGroupedMoney(cents) {
-  return (Math.abs(cents) / 100).toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
 }
 
 function renderPotentialGain(row) {
