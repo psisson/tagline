@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAGLine — HSX StarBond™ Calculator</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" data-i18n="brandLogo">TAGLine</span>
+      <span class="brand-sub" data-i18n="brandSub">HSX StarBond™ Calculator</span>
+    </div>
+    <div class="topbar-actions">
+      <label class="auto-toggle" data-i18n-title="autoCalcTitle" title="Automatically calculate EAPs when opening a StarBond page">
+        <input id="auto-calc-toggle" type="checkbox" />
+        <span data-i18n="autoCalcLabel">Auto</span>
+      </label>
+      <button id="refresh-btn" class="btn hidden" type="button" data-i18n="refreshBtn" data-i18n-title="refreshBtnTitle">Refresh</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="status-card" class="card muted-box" data-i18n="promptNavigate">
+      Navigate to an HSX StarBond page (hsx.com/security/view/...) to calculate EAPs.
+    </section>
+
+    <section id="bond-header" class="card hidden"></section>
+
+    <section id="calc-bar" class="card calc-card hidden">
+      <button id="calc-btn" class="btn btn-normal" type="button" data-i18n="calculateEapBtn">Calculate EAPs</button>
+      <div class="calc-caption" data-i18n="calculateEapCaption">Calculates Estimated Adjust Prices (EAP) for all attached MovieStocks with an upcoming Release Date.</div>
+    </section>
+
+    <section id="progress-box" class="card hidden">
+      <div id="progress-label" class="progress-label"></div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section id="results-section" class="card hidden">
+      <div class="section-title section-title-accent" data-i18n="upcomingAdjustsHeading">UPCOMING ADJUSTS BY RELEASE DATE</div>
+      <table class="eap-table">
+        <thead>
+          <tr>
+            <th data-i18n="colAdjust">Adjust</th>
+            <th data-i18n="colMovie">Movie</th>
+            <th class="num"><abbr title="Estimated Adjust Price" data-i18n="colEap" data-i18n-title="colEapTitle">EAP</abbr></th>
+            <th class="num" data-i18n="colChange">Change</th>
+          </tr>
+        </thead>
+        <tbody id="eap-tbody"></tbody>
+      </table>
+      <div id="table-note" class="table-note" data-i18n="tableNote">Change values are comparisons between the EAP and either the current price or the prior EAP.</div>
+    </section>
+
+    <section id="tag-section" class="card hidden">
+      <div class="section-title section-title-accent" id="tag-title">TAG</div>
+      <table class="tag-table">
+        <thead>
+          <tr>
+            <th data-i18n="colMovie">Movie</th>
+            <th class="num" data-i18n="colGross">Gross H$</th>
+          </tr>
+        </thead>
+        <tbody id="tag-tbody"></tbody>
+      </table>
+      <div id="tag-summary" class="tag-summary"></div>
+    </section>
+
+    <section id="gain-section" class="card hidden">
+      <div id="gain-title" class="section-title section-title-accent">POTENTIAL GAIN</div>
+      <p id="gain-desc" class="gain-desc"></p>
+      <div id="gain-amount" class="gain-amount"></div>
+    </section>
+  </main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+{
+  "extName": {
+    "message": "TAGLine — HSX StarBond™ Calculator"
+  },
+  "extDescription": {
+    "message": "Calculates StarBond Estimated Adjust Prices (EAP), TAG windows, and potential gains directly alongside HSX security pages."
+  },
+  "actionTitle": {
+    "message": "Open TAGLine"
+  },
+  "brandLogo": {
+    "message": "TAGLine"
+  },
+  "brandSub": {
+    "message": "HSX StarBond™ Calculator"
+  },
+  "refreshBtn": {
+    "message": "Refresh"
+  },
+  "refreshBtnTitle": {
+    "message": "Refresh MovieStocks"
+  },
+  "autoCalcLabel": {
+    "message": "Auto"
+  },
+  "autoCalcTitle": {
+    "message": "Automatically calculate EAPs when opening a StarBond page"
+  },
+  "calculateEapBtn": {
+    "message": "Calculate EAP"
+  },
+  "calculateEapCaption": {
+    "message": "Calculates Estimated Adjust Prices (EAP) for all attached MovieStocks with an upcoming Release Date."
+  },
+  "promptNavigate": {
+    "message": "Navigate to an HSX StarBond page (hsx.com/security/view/...) to calculate EAPs."
+  },
+  "domReadError": {
+    "message": "Could not read page DOM ($ERR$).",
+    "placeholders": {
+      "err": { "content": "$1" }
+    }
+  },
+  "notStarBond": {
+    "message": "$SYMBOL$ is not a StarBond page.",
+    "placeholders": {
+      "symbol": { "content": "$1" }
+    }
+  },
+  "noUpcomingMovies": {
+    "message": "No attached MovieStocks with a release date were found for this StarBond."
+  },
+  "metaTag": {
+    "message": "TAG: $VALUE$",
+    "placeholders": {
+      "value": { "content": "$1" }
+    }
+  },
+  "metaAttached": {
+    "message": "$COUNT$ attached",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "metaAdjustSingular": {
+    "message": "$COUNT$ adjust",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "metaAdjustPlural": {
+    "message": "$COUNT$ adjusts",
+    "placeholders": {
+      "count": { "content": "$1" }
+    }
+  },
+  "progressChecking": {
+    "message": "Checking $SYMBOL$ ($CHECKED$ checked • $HIST$/$MAX$ TAG)...",
+    "placeholders": {
+      "symbol": { "content": "$1" },
+      "checked": { "content": "$2" },
+      "hist": { "content": "$3" },
+      "max": { "content": "$4" }
+    }
+  },
+  "progressChecked": {
+    "message": "Checked $CHECKED$ ($HIST$/$MAX$ TAG)",
+    "placeholders": {
+      "checked": { "content": "$1" },
+      "hist": { "content": "$2" },
+      "max": { "content": "$3" }
+    }
+  },
+  "upcomingAdjustsHeading": {
+    "message": "UPCOMING ADJUSTS BY RELEASE DATE"
+  },
+  "colAdjust": {
+    "message": "Adjust"
+  },
+  "colMovie": {
+    "message": "Movie"
+  },
+  "colEap": {
+    "message": "EAP"
+  },
+  "colEapTitle": {
+    "message": "Estimated Adjust Price"
+  },
+  "colChange": {
+    "message": "Change"
+  },
+  "colDroi": {
+    "message": "DROI %"
+  },
+  "colGross": {
+    "message": "Gross H$$"
+  },
+  "tableNote": {
+    "message": "Change values are comparisons between the EAP and either the current price or the prior EAP."
+  },
+  "tagForHeading": {
+    "message": "TAG FOR $SYMBOL$ ($DATE$)",
+    "placeholders": {
+      "symbol": { "content": "$1" },
+      "date": { "content": "$2" }
+    }
+  },
+  "tagTotal": {
+    "message": "Total: $TOTAL$ / $DIVISOR$",
+    "placeholders": {
+      "total": { "content": "$1" },
+      "divisor": { "content": "$2" }
+    }
+  },
+  "tagEapValue": {
+    "message": "EAP $VALUE$",
+    "placeholders": {
+      "value": { "content": "$1" }
+    }
+  },
+  "estBadge": {
+    "message": "(est.)"
+  },
+  "editGrossLink": {
+    "message": "edit"
+  },
+  "resetGrossLink": {
+    "message": "reset"
+  },
+  "cancelBtn": {
+    "message": "Cancel"
+  },
+  "recalculateBtn": {
+    "message": "Recalculate"
+  },
+  "potentialGainHeading": {
+    "message": "POTENTIAL GAIN FOR $SYMBOL$",
+    "placeholders": {
+      "symbol": { "content": "$1" }
+    }
+  },
+  "potentialGainDesc": {
+    "message": "If $SYMBOL$ is held $POSITION$ with a position of $SHARES$ shares, the potential gain at current prices is:",
+    "placeholders": {
+      "symbol": { "content": "$1" },
+      "position": { "content": "$2" },
+      "shares": { "content": "$3" }
+    }
+  },
+  "positionLong": {
+    "message": "LONG"
+  },
+  "positionShort": {
+    "message": "SHORT"
+  },
+  "tagBaselineCurrent": {
+    "message": "CURRENT"
+  },
+  "tagBaselinePrior": {
+    "message": "PRIOR EAP"
+  },
+  "tagBaselineEquation": {
+    "message": "$EAP$ (EAP) - $PREV$ ($LABEL$) = $CHG$",
+    "placeholders": {
+      "eap": { "content": "$1" },
+      "prev": { "content": "$2" },
+      "label": { "content": "$3" },
+      "chg": { "content": "$4" }
+    }
+  }
+}
