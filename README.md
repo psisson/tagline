@@ -1,4 +1,4 @@
-# Reckon — Chrome / Edge Side Panel Extension (`extension/`)
+# TAGLine — Chrome / Edge Side Panel Extension
 
 A zero-build Manifest V3 browser extension that calculates **Hollywood Stock Exchange (HSX)** StarBond Estimated Adjust Prices (**EAP**), 5-movie **TAG** windows, and potential position gains directly alongside live `hsx.com/security/view/<SYMBOL>` pages.
 
@@ -10,8 +10,8 @@ See [EAP_RULES.md](EAP_RULES.md) for the underlying financial, calendar, and TAG
 
 1. Open `chrome://extensions` (or `edge://extensions`).
 2. Enable **Developer mode**.
-3. Click **Load unpacked** and select the `extension/` directory.
-4. Navigate to any StarBond page on `https://www.hsx.com/security/view/<SYMBOL>` and click the Reckon toolbar icon to open the Side Panel.
+3. Click **Load unpacked** and select the `tagline/` repository directory.
+4. Navigate to any StarBond page on `https://www.hsx.com/security/view/<SYMBOL>` and click the TAGLine toolbar icon to open the Side Panel.
 
 ---
 
@@ -19,10 +19,10 @@ See [EAP_RULES.md](EAP_RULES.md) for the underlying financial, calendar, and TAG
 
 The extension is strictly scoped so it never interferes with or slows down non-HSX browsing:
 
-* **No `content_scripts`:** Nothing is injected into pages during load (`extension/manifest.json`).
+* **No `content_scripts`:** Nothing is injected into pages during load (`manifest.json`).
 * **Strict `host_permissions`:** Limited to `https://www.hsx.com/*`.
-* **Active-tab-only listener (`extension/background.js`):** Ignores background/inactive tabs (`if (!tab?.active) return;`) and only relays `TAB_UPDATED` for the active tab.
-* **Fail-fast URL check (`extension/sidepanel.js`):** `inspectActiveTab()` validates `extractSymbolFromUrl(tab?.url)` first and returns immediately on non-HSX pages before reading DOM or storage.
+* **Active-tab-only listener (`background.js`):** Ignores background/inactive tabs (`if (!tab?.active) return;`) and only relays `TAB_UPDATED` for the active tab.
+* **Fail-fast URL check (`sidepanel.js`):** `inspectActiveTab()` validates `extractSymbolFromUrl(tab?.url)` first and returns immediately on non-HSX pages before reading DOM or storage.
 * **Zero-request page inspection:** On StarBond page load, `inspectActiveTab()` reads only the current tab's DOM (`readActiveTabHtml`) and `chrome.storage.local` cache (`hasUpcomingReleaseCredits`)—no HSX network requests are sent until you click **Calculate EAPs** (or enable **Auto**).
 
 ---
@@ -57,7 +57,7 @@ The extension is strictly scoped so it never interferes with or slows down non-H
 
 ---
 
-## Fetching, Caching & Rate Limiting (`extension/lib/hsx_client.js`)
+## Fetching, Caching & Rate Limiting (`lib/hsx_client.js`)
 
 * Fetches attached MovieStocks sequentially (`credentials: 'include'`) and stops as soon as `5` (`MAX_TAG_SIZE`) valid historical TAG movies (`isValidHistoricalTagMovie`) are collected.
 * **Cache (`chrome.storage.local`, `hsx_sec_<SYMBOL>`):** `30 minutes` TTL for active securities; `7 days` TTL for delisted/inactive securities.
@@ -69,23 +69,23 @@ The extension is strictly scoped so it never interferes with or slows down non-H
 
 | File | Responsibility |
 | :--- | :--- |
-| `extension/manifest.json` | MV3 manifest (`sidePanel`, `tabs`, `storage`, `scripting`, `default_locale: "en"`, `https://www.hsx.com/*`) |
-| `extension/background.js` | Opens Side Panel on icon click; relays active-tab `TAB_UPDATED` events |
-| `extension/lib/hsx_parser.js` | `DOMParser` extraction for StarBonds, MovieStocks (`nodeValue` price-token parsing), and `#credits` |
-| `extension/lib/hsx_client.js` | Same-origin fetch, `chrome.storage.local` TTL cache, pacing, and `429`/`503` cooldown |
-| `extension/lib/eap_engine.js` | Pure-JS EAP engine (date/holiday math, same-date grouping, `noErcCashOut`, `grossOverrides`, `minTagGrossCents`) |
-| `extension/sidepanel.html` | Side Panel DOM structure with `data-i18n` / `data-i18n-title` hooks |
-| `extension/sidepanel.css` | Dark Reckon styling, zebra TAG table, inline gross editor, `.bond-sym-sm`, `.position-long`/`.position-short` |
-| `extension/sidepanel.js` | Tab inspection, `Auto` toggle, progress bar, inline gross editor, Potential Gain card, `chrome.i18n` hydration |
-| `extension/_locales/en/messages.json` | `chrome.i18n` English message catalog |
-| `extension/test/eap_engine.test.mjs` | Node built-in test suite (`extension/package.json` `{ "type": "module" }`) |
+| `manifest.json` | MV3 manifest (`sidePanel`, `tabs`, `storage`, `scripting`, `default_locale: "en"`, `https://www.hsx.com/*`) |
+| `background.js` | Opens Side Panel on icon click; relays active-tab `TAB_UPDATED` events |
+| `lib/hsx_parser.js` | `DOMParser` extraction for StarBonds, MovieStocks (`nodeValue` price-token parsing), and `#credits` |
+| `lib/hsx_client.js` | Same-origin fetch, `chrome.storage.local` TTL cache, pacing, and `429`/`503` cooldown |
+| `lib/eap_engine.js` | Pure-JS EAP engine (date/holiday math, same-date grouping, `noErcCashOut`, `grossOverrides`, `minTagGrossCents`, money/input helpers) |
+| `sidepanel.html` | Side Panel DOM structure with `data-i18n` / `data-i18n-title` hooks |
+| `sidepanel.css` | Dark palette styling, zebra TAG table, inline gross editor, `.bond-sym-sm`, `.position-long`/`.position-short` |
+| `sidepanel.js` | Tab inspection, `Auto` toggle, progress bar, inline gross editor, Potential Gain card, `chrome.i18n` hydration |
+| `_locales/en/messages.json` | `chrome.i18n` English message catalog |
+| `test/*.test.mjs` | Node built-in test suites (`eap_engine.test.mjs`, `hsx_parser.test.mjs`, `hsx_client.test.mjs`) |
 
 ---
 
 ## Running Tests
 
-Run the EAP engine test suite in WSL:
+Run the full unit test suite:
 
 ```bash
-node --test extension/test/eap_engine.test.mjs
+node --test test/*.test.mjs
 ```
