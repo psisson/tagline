@@ -61,8 +61,8 @@ a {
 .brand-logo {
   color: #A6E22E;
   font-weight: 700;
-  letter-spacing: 0.08em;
   font-size: 12px;
+  letter-spacing: 0.04em;
 }
 
 .brand-sub {
@@ -137,7 +137,6 @@ a {
   background: var(--blue);
   border-color: var(--blue);
   color: var(--bright);
-  letter-spacing: 0.06em;
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0.06em;
@@ -224,6 +223,7 @@ main {
   font-weight: 700;
   font-size: 18px;
   margin-right: 8px;
+  letter-spacing: 0.02em;
 }
 
 .bond-name {
@@ -253,8 +253,9 @@ main {
 .section-title {
   font-size: 12px;
   color: var(--muted);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   margin-bottom: 6px;
+  font-size: 13px;
 }
 
 .section-title-accent {
@@ -393,9 +394,9 @@ td {
 }
 
 .gain-desc {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: var(--text);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
@@ -475,12 +476,4 @@ td {
   margin-top: 6px;
   font-size: 11px;
   color: var(--muted);
-}
-
-.disclaimer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 1rem;
 }
