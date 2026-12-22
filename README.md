@@ -61,6 +61,7 @@ The extension is strictly scoped so it never interferes with or slows down non-H
 
 * Fetches attached MovieStocks sequentially (`credentials: 'include'`) and stops as soon as `5` (`MAX_TAG_SIZE`) valid historical TAG movies (`isValidHistoricalTagMovie`) are collected.
 * **Cache (`chrome.storage.local`, `hsx_sec_<SYMBOL>`):** `30 minutes` TTL for active securities; `7 days` TTL for delisted/inactive securities.
+* **In-flight deduplication:** Overlapping requests for the same symbol share a single in-flight `Promise` instead of issuing duplicate HTTP requests.
 * **Anti-ban pacing:** Minimum `650ms` between requests (plus `0–119ms` jitter) and a `60s` cooldown on HTTP `429` or `503`.
 
 ---
@@ -72,8 +73,8 @@ The extension is strictly scoped so it never interferes with or slows down non-H
 | `manifest.json` | MV3 manifest (`sidePanel`, `tabs`, `storage`, `scripting`, `default_locale: "en"`, `https://www.hsx.com/*`) |
 | `background.js` | Opens Side Panel on icon click; relays active-tab `TAB_UPDATED` events |
 | `lib/hsx_parser.js` | `DOMParser` extraction for StarBonds, MovieStocks (`nodeValue` price-token parsing), and `#credits` |
-| `lib/hsx_client.js` | Same-origin fetch, `chrome.storage.local` TTL cache, pacing, and `429`/`503` cooldown |
-| `lib/eap_engine.js` | Pure-JS EAP engine (date/holiday math, same-date grouping, `noErcCashOut`, `grossOverrides`, `minTagGrossCents`, money/input helpers) |
+| `lib/hsx_client.js` | Same-origin fetch, in-flight request deduplication, `chrome.storage.local` TTL cache, pacing, and `429`/`503` cooldown |
+| `lib/eap_engine.js` | Pure-JS EAP engine (date/holiday math, Banker's rounding, same-date grouping, `noErcCashOut`, `grossOverrides`, `minTagGrossCents`, money/input helpers) |
 | `sidepanel.html` | Side Panel DOM structure with `data-i18n` / `data-i18n-title` hooks |
 | `sidepanel.css` | Dark palette styling, zebra TAG table, inline gross editor, `.bond-sym-sm`, `.position-long`/`.position-short` |
 | `sidepanel.js` | Tab inspection, `Auto` toggle, progress bar, inline gross editor, Potential Gain card, `chrome.i18n` hydration |

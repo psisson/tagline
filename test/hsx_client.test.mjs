@@ -190,3 +190,43 @@ test('fetchSecurity enforces 60s cooldown on HTTP 429/503 and throws without coo
   assert.equal(recovered.name, 'Recovered');
   assert.equal(fetchCalls.length, callsAfter429 + 1);
 });
+
+test('fetchSecurity deduplicates overlapping in-flight requests and cleans up after settlement', async () => {
+  let resolveFetch;
+  nextFetchResponse = () => new Promise((resolve) => {
+    resolveFetch = resolve;
+  });
+
+  const p1 = fetchSecurity('avng5');
+  const p2 = fetchSecurity('AVNG5');
+
+  // Allow microtasks up to fetch() to run
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(fetchCalls.length, 1);
+
+  resolveFetch({
+    ok: true,
+    status: 200,
+    async text() {
+      return '<div data-status="Active"><h1>Avengers: Doomsday</h1><p class="value">H$250.00</p></div>';
+    }
+  });
+
+  const [r1, r2] = await Promise.all([p1, p2]);
+  assert.deepEqual(r1, r2);
+  assert.equal(r1.name, 'Avengers: Doomsday');
+  assert.equal(fetchCalls.length, 1);
+
+  // After settlement, a forceRefresh triggers a fresh fetch rather than reusing the old promise
+  advanceTime(1000);
+  nextFetchResponse = {
+    ok: true,
+    status: 200,
+    async text() {
+      return '<div data-status="Active"><h1>Avengers: Doomsday</h1><p class="value">H$240.00</p></div>';
+    }
+  };
+  const refreshed = await fetchSecurity('AVNG5', { forceRefresh: true });
+  assert.equal(refreshed.priceCents, 24000);
+  assert.equal(fetchCalls.length, 2);
+});

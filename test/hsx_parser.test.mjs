@@ -99,6 +99,8 @@ test('parsePriceToCents parses HSX currency tokens and ignores trailing noise', 
   assert.equal(parsePriceToCents('$0.01'), 1);
   assert.equal(parsePriceToCents('45.5'), 4550);
   assert.equal(parsePriceToCents('-12.30'), -1230);
+  assert.equal(parsePriceToCents('H$1.005'), 100);
+  assert.equal(parsePriceToCents('H$1.015'), 102);
   assert.equal(parsePriceToCents('N/A'), 0);
   assert.equal(parsePriceToCents(''), 0);
   assert.equal(parsePriceToCents(null), 0);

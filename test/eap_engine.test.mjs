@@ -4,6 +4,8 @@ import {
   calculateStarBondEaps,
   cashOutDateFor,
   clampMoneyInput,
+  decimalToCentsHalfToEven,
+  divideHalfToEven,
   formatGroupedMoney,
   formatIsoDate,
   formatMoney,
@@ -19,6 +21,7 @@ import {
   noErcCashOut,
   parseCappedGrossCents,
   parseReleaseDate,
+  roundHalfToEven,
   tagGrossCents
 } from '../lib/eap_engine.js';
 
@@ -423,4 +426,58 @@ test('calculateStarBondEaps applies grossOverrides capped at H$250.00, ignores n
   const floored = calculateStarBondEaps(bond, reportedMovies, utc(2026, 12, 22), { AVNG5: 8000 });
   assert.equal(floored[0].tagMovies[0].minGrossCents, 12000);
   assert.equal(floored[0].tagMovies[0].grossCents, 12000);
+});
+
+test('Banker\'s rounding (round half to even) applies across helpers, gross conversion, overrides, and EAP division', () => {
+  // roundHalfToEven
+  assert.equal(roundHalfToEven(2.5), 2);
+  assert.equal(roundHalfToEven(3.5), 4);
+  assert.equal(roundHalfToEven(4.5), 4);
+  assert.equal(roundHalfToEven(-2.5), -2);
+  assert.equal(roundHalfToEven(-3.5), -4);
+  assert.equal(roundHalfToEven(2.51), 3);
+  assert.equal(roundHalfToEven(2.49), 2);
+
+  // divideHalfToEven
+  assert.equal(divideHalfToEven(10, 4), 2);   // 2.5 -> 2 (even)
+  assert.equal(divideHalfToEven(14, 4), 4);   // 3.5 -> 4 (even)
+  assert.equal(divideHalfToEven(-10, 4), -2); // -2.5 -> -2 (even)
+  assert.equal(divideHalfToEven(-14, 4), -4); // -3.5 -> -4 (even)
+
+  // decimalToCentsHalfToEven avoids float drift on exact .005 ties
+  assert.equal(decimalToCentsHalfToEven('1.005'), 100);
+  assert.equal(decimalToCentsHalfToEven('1.015'), 102);
+  assert.equal(decimalToCentsHalfToEven('1.0051'), 101);
+  assert.equal(decimalToCentsHalfToEven('-1.005'), -100);
+  assert.equal(decimalToCentsHalfToEven('-1.015'), -102);
+  assert.equal(parseCappedGrossCents('12.345'), 1234);
+  assert.equal(parseCappedGrossCents('12.355'), 1236);
+
+  // grossInMillionsCents: exact half-cent ties ($47,845,000 -> 4784.5 -> 4784; $47,855,000 -> 4785.5 -> 4786)
+  assert.equal(grossInMillionsCents(4784500000), 4784);
+  assert.equal(grossInMillionsCents(4785500000), 4786);
+
+  // calculateStarBondEaps with divisor=4 exact .5 ties:
+  // (1000 + 1000 + 1000 + 1002) / 4 = 4002 / 4 = 1000.5 -> 1000 (even)
+  // (1000 + 1000 + 1000 + 1006) / 4 = 4006 / 4 = 1001.5 -> 1002 (even)
+  const bond = { symbol: 'BNKR1', priceCents: 1000 };
+  const baseMovies = [
+    { symbol: 'H1', name: 'H1', releaseDate: '2024-01-01', status: 'Delisted', phase: 'Delisted', grossCents: 1000000000 },
+    { symbol: 'H2', name: 'H2', releaseDate: '2024-06-01', status: 'Delisted', phase: 'Delisted', grossCents: 1000000000 },
+    { symbol: 'H3', name: 'H3', releaseDate: '2025-01-01', status: 'Delisted', phase: 'Delisted', grossCents: 1000000000 }
+  ];
+
+  const evenTie = calculateStarBondEaps(bond, [
+    ...baseMovies,
+    { symbol: 'A1', name: 'A1', releaseDate: '2026-10-02', status: 'Active', phase: 'Wrap', releasePattern: 'Wide', priceCents: 1002, grossCents: 0 }
+  ], utc(2026, 6, 1));
+  assert.equal(evenTie[0].divisor, 4);
+  assert.equal(evenTie[0].eapCents, 1000);
+
+  const oddTie = calculateStarBondEaps(bond, [
+    ...baseMovies,
+    { symbol: 'A2', name: 'A2', releaseDate: '2026-10-02', status: 'Active', phase: 'Wrap', releasePattern: 'Wide', priceCents: 1006, grossCents: 0 }
+  ], utc(2026, 6, 1));
+  assert.equal(oddTie[0].divisor, 4);
+  assert.equal(oddTie[0].eapCents, 1002);
 });
