@@ -464,6 +464,7 @@ async function calculateForCurrentBond({ forceRefresh = false } = {}) {
   calcBar.classList.add('hidden');
   resultsSection.classList.add('hidden');
   tagSection.classList.add('hidden');
+  gainSection.classList.add('hidden');
   refreshBtn.disabled = true;
   hideStatus();
 
