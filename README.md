@@ -82,10 +82,18 @@ The extension is strictly scoped so it never interferes with or slows down non-H
 
 ---
 
-## Running Tests
+## Running Tests & Packaging
 
 Run the full unit test suite:
 
 ```bash
 node --test test/*.test.mjs
 ```
+
+Build a clean Chrome Web Store / Edge Add-ons release archive (`dist/tagline-v<version>.zip`):
+
+```bash
+bash scripts/package.sh
+```
+
+See [PRIVACY.md](PRIVACY.md) for the extension's privacy policy.

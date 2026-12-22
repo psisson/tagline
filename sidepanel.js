@@ -12,38 +12,38 @@ import {
   parseCappedGrossCents
 } from './lib/eap_engine.js';
 
-const statusCard = document.getElementById('status-card');
-const bondHeader = document.getElementById('bond-header');
-const calcBar = document.getElementById('calc-bar');
-const calcBtn = document.getElementById('calc-btn');
-const progressBox = document.getElementById('progress-box');
-const progressLabel = document.getElementById('progress-label');
-const progressFill = document.getElementById('progress-fill');
+const statusCard     = document.getElementById('status-card');
+const bondHeader     = document.getElementById('bond-header');
+const calcBar        = document.getElementById('calc-bar');
+const calcBtn        = document.getElementById('calc-btn');
+const progressBox    = document.getElementById('progress-box');
+const progressLabel  = document.getElementById('progress-label');
+const progressFill   = document.getElementById('progress-fill');
 const resultsSection = document.getElementById('results-section');
-const eapTbody = document.getElementById('eap-tbody');
-const tagSection = document.getElementById('tag-section');
-const tagTitle = document.getElementById('tag-title');
-const tagTbody = document.getElementById('tag-tbody');
-const tagSummary = document.getElementById('tag-summary');
-const gainSection = document.getElementById('gain-section');
-const gainTitle = document.getElementById('gain-title');
-const gainDesc = document.getElementById('gain-desc');
-const gainAmount = document.getElementById('gain-amount');
-const refreshBtn = document.getElementById('refresh-btn');
+const eapTbody       = document.getElementById('eap-tbody');
+const tagSection     = document.getElementById('tag-section');
+const tagTitle       = document.getElementById('tag-title');
+const tagTbody       = document.getElementById('tag-tbody');
+const tagSummary     = document.getElementById('tag-summary');
+const gainSection    = document.getElementById('gain-section');
+const gainTitle      = document.getElementById('gain-title');
+const gainDesc       = document.getElementById('gain-desc');
+const gainAmount     = document.getElementById('gain-amount');
+const refreshBtn     = document.getElementById('refresh-btn');
 const autoCalcToggle = document.getElementById('auto-calc-toggle');
 
 const MAX_BOND_SHARES = 25000;
-const AUTO_CALC_KEY = 'autoCalculateEap';
+const AUTO_CALC_KEY   = 'autoCalculateEap';
 
-let currentRows = [];
-let selectedIndex = 0;
-let activeRunId = 0;
-let currentBond = null;
-let currentMovies = [];
-let grossOverrides = {};
-let editingSymbol = null;
+let currentRows     = [];
+let selectedIndex   = 0;
+let activeRunId     = 0;
+let currentBond     = null;
+let currentMovies   = [];
+let grossOverrides  = {};
+let editingSymbol   = null;
 let autoCalcEnabled = false;
-let autoCalcTimer = null;
+let autoCalcTimer   = null;
 
 function t(key, ...subs) {
   return chrome.i18n.getMessage(key, subs.map(String)) || key;
@@ -81,12 +81,12 @@ function clearResults() {
   refreshBtn.classList.add('hidden');
   eapTbody.replaceChildren();
   tagTbody.replaceChildren();
-  currentRows = [];
-  selectedIndex = 0;
-  currentBond = null;
-  currentMovies = [];
+  currentRows    = [];
+  selectedIndex  = 0;
+  currentBond    = null;
+  currentMovies  = [];
   grossOverrides = {};
-  editingSymbol = null;
+  editingSymbol  = null;
 }
 
 function recalculateWithOverrides() {
@@ -112,25 +112,27 @@ function renderBondHeader(bond, rows) {
   const titleRow = document.createElement('div');
   titleRow.className = 'bond-title';
 
-  const left = document.createElement('div');
+  const left  = document.createElement('div');
   const symEl = document.createElement('span');
-  symEl.className = 'bond-sym';
+  symEl.className   = 'bond-sym';
   symEl.textContent = bond.symbol;
+
   const nameEl = document.createElement('span');
-  nameEl.className = 'bond-name';
+  nameEl.className   = 'bond-name';
   nameEl.textContent = ` ${bond.name}`;
   left.append(symEl, nameEl);
 
   const priceEl = document.createElement('span');
   priceEl.className = 'price-val';
   priceEl.textContent = `H$${formatMoney(bond.priceCents)}`;
-
   titleRow.append(left, priceEl);
 
   const meta = document.createElement('div');
   meta.className = 'bond-meta';
+
   const groups = [t('metaTag', bond.tag)];
   if (rows) groups.push(t(rows.length === 1 ? 'metaAdjustSingular' : 'metaAdjustPlural', rows.length));
+
   groups.forEach((txt, idx) => {
     const span = document.createElement('span');
     span.className = 'meta-group';
@@ -149,15 +151,16 @@ function renderPotentialGain(row) {
   }
 
   const priceCents = currentBond.priceCents || 0;
-  const isLong = row.eapCents >= priceCents;
-  const posLabel = t(isLong ? 'positionLong' : 'positionShort');
-  const sharesStr = MAX_BOND_SHARES.toLocaleString('en-US');
-  const gainCents = Math.abs(row.eapCents - priceCents) * MAX_BOND_SHARES;
+  const isLong     = row.eapCents >= priceCents;
+  const posLabel   = t(isLong ? 'positionLong' : 'positionShort');
+  const sharesStr  = MAX_BOND_SHARES.toLocaleString('en-US');
+  const gainCents  = Math.abs(row.eapCents - priceCents) * MAX_BOND_SHARES;
 
   gainTitle.textContent = t('potentialGainHeading', row.symbol);
 
   const template = t('potentialGainDesc', '\u0001', '\u0002', sharesStr);
   gainDesc.replaceChildren();
+
   for (const part of template.split(/(\u0001|\u0002)/)) {
     if (part === '\u0001') {
       const strongSym = document.createElement('strong');
@@ -190,18 +193,19 @@ function renderTagDetails(row) {
 
   row.tagMovies.forEach((m, idx) => {
     const tr = document.createElement('tr');
-    const tdSym = document.createElement('td');
+    const tdSym   = document.createElement('td');
     const symSpan = document.createElement('span');
-    symSpan.className = 'movie-sym';
+    symSpan.className   = 'movie-sym';
     symSpan.textContent = m.symbol;
     tdSym.appendChild(symSpan);
 
     const isAdjustingMovie = idx === 0;
     const minGrossCents = m.minGrossCents || 0;
     const canEdit = isAdjustingMovie && minGrossCents < 25000;
+
     if (isAdjustingMovie) {
       const estSpan = document.createElement('span');
-      estSpan.className = 'est-tag';
+      estSpan.className   = 'est-tag';
       estSpan.textContent = t('estBadge');
       tdSym.appendChild(estSpan);
     }
@@ -276,7 +280,7 @@ function renderTagDetails(row) {
       const isOverridden = Object.hasOwn(grossOverrides, m.symbol);
       const actionLink = document.createElement('button');
       actionLink.type = 'button';
-      actionLink.className = 'link-btn';
+      actionLink.className   = 'link-btn';
       actionLink.textContent = t(isOverridden ? 'resetGrossLink' : 'editGrossLink');
       actionLink.addEventListener('click', () => {
         if (isOverridden) {
@@ -300,10 +304,13 @@ function renderTagDetails(row) {
   });
 
   tagSummary.replaceChildren();
+
   const topRow = document.createElement('div');
   topRow.className = 'tag-summary-row';
+
   const s1 = document.createElement('span');
   s1.textContent = t('tagTotal', formatMoney(row.totalGrossCents), row.divisor);
+
   const s2 = document.createElement('span');
   s2.className = 'tag-eap-val';
   s2.textContent = t('tagEapValue', formatMoney(row.eapCents));
@@ -311,11 +318,11 @@ function renderTagDetails(row) {
 
   const baseRow = document.createElement('div');
   baseRow.className = 'tag-baseline';
+
   const baseLbl = t(row.isFirst ? 'tagBaselineCurrent' : 'tagBaselinePrior');
   baseRow.textContent = t('tagBaselineEquation', formatMoney(row.eapCents), formatMoney(row.prevPriceCents), baseLbl, formatSignedMoney(row.changeCents));
 
   tagSummary.append(topRow, baseRow);
-
   tagSection.classList.remove('hidden');
   renderPotentialGain(row);
 }
@@ -354,20 +361,21 @@ function renderRows(rows) {
 
     const tdMovie = document.createElement('td');
     const symEl = document.createElement('span');
-    symEl.className = 'movie-sym';
+    symEl.className   = 'movie-sym';
     symEl.textContent = row.symbol;
+
     const nameEl = document.createElement('span');
-    nameEl.className = 'movie-name';
+    nameEl.className   = 'movie-name';
     nameEl.textContent = row.movieName;
     tdMovie.append(symEl, nameEl);
 
     const tdEap = document.createElement('td');
-    tdEap.className = 'num';
+    tdEap.className   = 'num';
     tdEap.textContent = formatMoney(row.eapCents);
 
     const cls = row.changeCents > 0 ? 'pos' : row.changeCents < 0 ? 'neg' : 'neu';
     const tdChg = document.createElement('td');
-    tdChg.className = `num ${cls}`;
+    tdChg.className   = `num ${cls}`;
     tdChg.textContent = formatSignedMoney(row.changeCents);
 
     tr.append(tdDate, tdMovie, tdEap, tdChg);
@@ -389,7 +397,7 @@ async function inspectActiveTab() {
   const runId = ++activeRunId;
   clearResults();
 
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const [tab]  = await chrome.tabs.query({ active: true, currentWindow: true });
   const symbol = extractSymbolFromUrl(tab?.url);
 
   if (!tab || !symbol) {
@@ -459,9 +467,10 @@ async function calculateForCurrentBond({ forceRefresh = false } = {}) {
   refreshBtn.disabled = true;
   hideStatus();
 
-  const total = bond.attachedSymbols.length;
+  const total  = bond.attachedSymbols.length;
   const movies = [];
   let historicalCount = 0;
+
   for (let i = 0; i < total; i++) {
     if (runId !== activeRunId) return;
     const mSym = bond.attachedSymbols[i];

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "TAGLine — HSX StarBond™ Calculator"
+    "message": "TAGLine — HSX StarBond Calculator"
   },
   "extDescription": {
     "message": "Calculates StarBond Estimated Adjust Prices (EAP), TAG windows, and potential gains directly alongside HSX security pages."
@@ -12,7 +12,7 @@
     "message": "TAGLine"
   },
   "brandSub": {
-    "message": "HSX StarBond™ Calculator"
+    "message": "HSX StarBond Calculator"
   },
   "refreshBtn": {
     "message": "Refresh"
