@@ -7,6 +7,7 @@
   --border: #474e58;
   --button: #2A6581;
   --button-hover: #429ec9;
+  --toggle: #2196F3;
   --text: #cdd0d4;
   --bright: #f6f6eb;
   --muted: #939194;
@@ -80,23 +81,65 @@ a {
   gap: 8px;
 }
 
-.auto-toggle {
+.toggle-group {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
   cursor: pointer;
   user-select: none;
 }
 
-.auto-toggle:hover {
-  color: var(--bright);
+.toggle {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 12px;
 }
 
-.auto-toggle input {
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
   margin: 0;
-  accent-color: var(--text);
-  cursor: pointer;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background-color: var(--muted);
+  border-radius: 12px;
+  transition: background-color 0.3s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 8px;
+  width: 8px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.toggle input:checked + .slider {
+  background-color: var(--toggle);
+}
+
+.toggle input:checked + .slider::before {
+  transform: translateX(12px);
+}
+
+.toggle input:focus-visible + .slider {
+  outline: 2px solid var(--toggle);
+  outline-offset: 2px;
+}
+
+.toggle-label {
+  font-size: 12px;
+  line-height: 1.2;
 }
 
 .btn {
@@ -211,7 +254,7 @@ main {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px
+  font-size: 12px;
 }
 
 .bond-sym-sm {
@@ -290,7 +333,7 @@ table {
 th {
   text-align: left;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 400;
   font-size: 13px;
   padding: 4px 3px;
   border-bottom: 1px solid var(--border);
@@ -420,6 +463,7 @@ td {
   font-weight: 700;
   color: var(--green);
   padding: 2px 0;
+  letter-spacing: -0.01em;
 }
 
 .movie-sym {

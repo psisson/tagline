@@ -13,9 +13,12 @@
       <span class="brand-sub" data-i18n="brandSub">HSX StarBond Calculator</span>
     </div>
     <div class="topbar-actions">
-      <label class="auto-toggle" data-i18n-title="autoCalcTitle" title="Automatically calculate EAPs when opening a StarBond page">
-        <input id="auto-calc-toggle" type="checkbox" />
-        <span data-i18n="autoCalcLabel">Auto</span>
+      <label class="toggle-group" data-i18n-title="autoCalcTitle" title="Automatically calculate EAPs when opening a StarBond page">
+        <span class="toggle">
+          <input id="auto-calc-toggle" type="checkbox" role="switch">
+          <span class="slider"></span>
+        </span>
+        <span class="toggle-label" data-i18n="autoCalcLabel"></span>
       </label>
       <button id="refresh-btn" class="btn hidden" type="button" data-i18n="refreshBtn" data-i18n-title="refreshBtnTitle">Refresh</button>
     </div>

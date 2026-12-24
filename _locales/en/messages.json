@@ -119,10 +119,9 @@
     "message": "Change values are comparisons between the EAP and either the current price or the prior EAP."
   },
   "tagForHeading": {
-    "message": "TAG for $SYMBOL$ ($DATE$)",
+    "message": "TAG for $SYMBOL$",
     "placeholders": {
-      "symbol": { "content": "$1" },
-      "date": { "content": "$2" }
+      "symbol": { "content": "$1" }
     }
   },
   "tagTotal": {
