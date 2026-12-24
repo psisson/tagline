@@ -5,21 +5,24 @@
   --card: #243044;
   --highlight: #354259;
   --border: #474e58;
+  --button: #2A6581;
+  --button-hover: #429ec9;
   --text: #cdd0d4;
   --bright: #f6f6eb;
   --muted: #939194;
   --faint: #838285;
-  --green: #a6e22e;
-  --red: #ff3478;
+  --green: #57c98e;
+  --red: #fa4647;
   --orange: #f0813f;
-  --blue: #1f91eb;
+  --blue: #6bbbfa;
   --cyan: #04d9ff;
   --sky: #66d9ef;
-  --apricot: #ffcf99;
-  --gold: #ff9000;
+  --apricot: #fa968e;
   --yellow: #ffcb47;
   --mint: #2dc4b6;
-  --pink: #FF3478;
+  --pink: #ff4a87;
+  --rose: #ea7f81;
+  --purple: #9869fa;
   --movie: #4e71ad;
   --font-sans: SF Pro Text, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -63,12 +66,11 @@ a {
   color: #A6E22E;
   font-weight: 700;
   font-size: 12px;
-  letter-spacing: 0.04em;
 }
 
 .brand-sub {
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 10px;
 }
 
@@ -93,7 +95,7 @@ a {
 
 .auto-toggle input {
   margin: 0;
-  accent-color: var(--green);
+  accent-color: var(--text);
   cursor: pointer;
 }
 
@@ -121,30 +123,29 @@ a {
 .btn-primary {
   width: auto;
   padding: 8px 12px;
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--button);
+  border-color: var(--button);
   color: var(--bright);
 }
 
 .btn-primary:hover {
-  background: #339ef0;
-  border-color: #339ef0;
+  background: var(--button-hover);
+  border-color: var(--button-hover);
 }
 
 .btn-normal {
   width: auto;
   padding: 3px 8px;
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--button);
+  border-color: var(--button);
   color: var(--bright);
   font-size: 14px;
   font-weight: 400;
-  letter-spacing: 0.06em;
 }
 
 .btn-normal:hover {
-  background: #339ef0;
-  border-color: #339ef0;
+  background: var(--button-hover);
+  border-color: var(--button-hover);
 }
 
 .btn-sm {
@@ -219,11 +220,10 @@ main {
 }
 
 .bond-sym {
-  color: var(--orange);
+  color: var(--yellow);
   font-weight: 700;
   font-size: 18px;
-  margin-right: 8px;
-  letter-spacing: 0.02em;
+  margin-right: 6px;
 }
 
 .bond-name {
@@ -237,7 +237,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 6px;
-  font-size: 13px
+  font-size: 13px;
 }
 
 .meta-group {
@@ -245,7 +245,7 @@ main {
 }
 
 .price-val {
-  color: var(--orange);
+  color: var(--apricot);
   font-weight: 600;
   font-size: 14px;
 }
@@ -253,13 +253,12 @@ main {
 .section-title {
   font-size: 12px;
   color: var(--muted);
-  letter-spacing: 0.02em;
   margin-bottom: 6px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .section-title-accent {
-  color: var(--cyan);
+  color: var(--blue);
   font-weight: 700;
 }
 

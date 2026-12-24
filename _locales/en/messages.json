@@ -92,7 +92,7 @@
     }
   },
   "upcomingAdjustsHeading": {
-    "message": "UPCOMING ADJUSTS BY RELEASE DATE"
+    "message": "Upcoming Adjusts by Release Date"
   },
   "colAdjust": {
     "message": "Adjust"
@@ -119,7 +119,7 @@
     "message": "Change values are comparisons between the EAP and either the current price or the prior EAP."
   },
   "tagForHeading": {
-    "message": "TAG FOR $SYMBOL$ ($DATE$)",
+    "message": "TAG for $SYMBOL$ ($DATE$)",
     "placeholders": {
       "symbol": { "content": "$1" },
       "date": { "content": "$2" }
@@ -154,7 +154,7 @@
     "message": "Recalculate"
   },
   "potentialGainHeading": {
-    "message": "POTENTIAL GAIN FOR $SYMBOL$",
+    "message": "Potential Gain for $SYMBOL$",
     "placeholders": {
       "symbol": { "content": "$1" }
     }
