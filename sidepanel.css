@@ -10,23 +10,23 @@
   --toggle: #2196F3;
   --text: #cdd0d4;
   --bright: #f6f6eb;
-  --muted: #939194;
-  --faint: #838285;
+  --muted: #8b949e;
+  --faint: #6e757d;
   --green: #57c98e;
   --red: #fa4647;
   --orange: #f0813f;
   --blue: #6bbbfa;
   --cyan: #04d9ff;
   --sky: #66d9ef;
-  --apricot: #fa968e;
+  --apricot: #e98b84;
   --yellow: #ffcb47;
   --mint: #2dc4b6;
   --pink: #ff4a87;
   --rose: #ea7f81;
   --purple: #9869fa;
   --movie: #4e71ad;
-  --font-sans: SF Pro Text, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "SF Pro Text", Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: SFMono-Regular, "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 * {
@@ -64,15 +64,17 @@ a {
 }
 
 .brand-logo {
-  color: #A6E22E;
+  color: #9da7b3;
   font-weight: 700;
   font-size: 12px;
+  font-family: var(--font-sans);
 }
 
 .brand-sub {
-  color: var(--muted);
+  color: #8b949e;
   font-weight: 500;
   font-size: 10px;
+  font-family: var(--font-sans);
 }
 
 .topbar-actions {
@@ -333,7 +335,7 @@ table {
 th {
   text-align: left;
   color: var(--muted);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 13px;
   padding: 4px 3px;
   border-bottom: 1px solid var(--border);
@@ -436,7 +438,7 @@ td {
 }
 
 .gain-desc {
-  margin: 0 0 6px;
+  margin: 10px 0 6px 0;
   color: var(--text);
   font-size: 13px;
   line-height: 1.45;
@@ -518,5 +520,5 @@ td {
 .table-note {
   margin-top: 6px;
   font-size: 11px;
-  color: var(--muted);
+  color: var(--faint);
 }

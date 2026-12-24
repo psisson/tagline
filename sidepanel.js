@@ -72,6 +72,7 @@ function clearResults() {
     clearTimeout(autoCalcTimer);
     autoCalcTimer = null;
   }
+  hideStatus();
   bondHeader.classList.add('hidden');
   calcBar.classList.add('hidden');
   progressBox.classList.add('hidden');
@@ -328,6 +329,7 @@ function renderTagDetails(row) {
 }
 
 function renderRows(rows) {
+  hideStatus();
   currentRows = rows;
   eapTbody.replaceChildren();
 
@@ -340,7 +342,6 @@ function renderRows(rows) {
     return;
   }
 
-  hideStatus();
   resultsSection.classList.remove('hidden');
   refreshBtn.classList.remove('hidden');
 
