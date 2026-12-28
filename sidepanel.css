@@ -294,7 +294,7 @@ main {
 }
 
 .price-val {
-  color: var(--apricot);
+  color: var(--orange);
   font-weight: 600;
   font-size: 14px;
 }

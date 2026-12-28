@@ -8,6 +8,7 @@ import {
   formatSignedMoney,
   hasUpcomingReleaseCredits,
   isValidHistoricalTagMovie,
+  MAX_TAG_GROSS_CENTS,
   MAX_TAG_SIZE,
   parseCappedGrossCents
 } from './lib/eap_engine.js';
@@ -202,7 +203,7 @@ function renderTagDetails(row) {
 
     const isAdjustingMovie = idx === 0;
     const minGrossCents = m.minGrossCents || 0;
-    const canEdit = isAdjustingMovie && minGrossCents < 25000;
+    const canEdit = Boolean(row.isFirst) && isAdjustingMovie && minGrossCents < MAX_TAG_GROSS_CENTS;
 
     if (isAdjustingMovie) {
       const estSpan = document.createElement('span');
