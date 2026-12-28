@@ -40,3 +40,9 @@ Desktop.ini
 *.tmp
 *.bak
 tmp/
+
+# Local-only project documentation (not published to GitHub)
+AGENTS.md
+ARCHITECTURE.md
+CONTEXT.md
+EAP_RULES.md

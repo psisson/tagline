@@ -2,8 +2,6 @@
 
 A zero-build Manifest V3 browser extension that calculates **Hollywood Stock Exchange (HSX)** StarBond Estimated Adjust Prices (**EAP**), 5-movie **TAG** windows, and potential position gains directly alongside live `hsx.com/security/view/<SYMBOL>` pages.
 
-See [EAP_RULES.md](EAP_RULES.md) for the underlying financial, calendar, and TAG window rules.
-
 ---
 
 ## Installation (Unpacked)
@@ -46,7 +44,7 @@ The extension is strictly scoped so it never interferes with or slows down non-H
 ### 3. TAG Window Breakdown & Editable Gross (`TAG FOR <SYMBOL> (<DATE>)`)
 * Displays the 5-movie TAG window (newest/highest-priority first) with zebra striping, `Total / divisor`, `EAP`, and the baseline equation (`EAP - BASELINE = Change`).
 * **Inline Gross Simulator (`(est.)` / `edit` / `reset`):**
-  * The adjusting movie (first row in the TAG table) displays `(est.)` and an `edit` link before its gross (unless its reported gross has already reached the `250.00` cap).
+  * On the next adjust (`row.isFirst`), the adjusting movie (first row in the TAG table) displays `(est.)` and an `edit` link before its gross (unless its reported gross has already reached the `250.00` cap).
   * Clicking `edit` opens a money-formatted input box with **Cancel** and **Recalculate** buttons (`Enter` to recalculate, `Escape` to cancel).
   * Entered values are clamped between `[reported_gross, 250.00]` (`minTagGrossCents` floor so you cannot simulate below already-reported box office gross).
   * Clicking **Recalculate** applies `grossOverrides`, updates all downstream EAPs, Changes, TAG windows, and Potential Gain, and turns `edit` into `reset` (which restores the live/cached gross and recalculates). Overrides also reset on **Refresh** or tab navigation.
