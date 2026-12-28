@@ -96,3 +96,11 @@ bash scripts/package.sh
 ```
 
 See [PRIVACY.md](PRIVACY.md) for the extension's privacy policy.
+
+---
+
+## License
+
+Copyright © 2026 Paul Sisson. All rights reserved.
+
+This repository is source-available for transparency and personal inspection. No permission is granted to copy, modify, redistribute, or republish this extension or its source code without prior written consent.
