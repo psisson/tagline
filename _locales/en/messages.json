@@ -92,7 +92,7 @@
     }
   },
   "upcomingAdjustsHeading": {
-    "message": "Upcoming Adjusts by Release Date"
+    "message": "Upcoming Adjusts"
   },
   "colAdjust": {
     "message": "Adjust"
@@ -119,7 +119,7 @@
     "message": "Change values are comparisons between the EAP and either the current price or the prior EAP."
   },
   "tagForHeading": {
-    "message": "TAG for $SYMBOL$",
+    "message": "Projected TAG for $SYMBOL$",
     "placeholders": {
       "symbol": { "content": "$1" }
     }
@@ -153,13 +153,13 @@
     "message": "Recalculate"
   },
   "potentialGainHeading": {
-    "message": "Potential Gain for $SYMBOL$",
+    "message": "Projected Gain for $SYMBOL$",
     "placeholders": {
       "symbol": { "content": "$1" }
     }
   },
   "potentialGainDesc": {
-    "message": "If $SYMBOL$ is held $POSITION$ with a position of $SHARES$ shares, the potential gain at current prices is:",
+    "message": "If $SYMBOL$ is held $POSITION$ with a position of $SHARES$ shares, the projected gain at current prices is:",
     "placeholders": {
       "symbol": { "content": "$1" },
       "position": { "content": "$2" },
